@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Groupie-Tracker</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+    <header>
+        <a class="brand" href="/">
+            <img src="/static/favicon.svg" alt="" aria-hidden="true">
+            <span>Groupie-Tracker</span>
+        </a>
+
+        <form class="search" action="/search" method="get" role="search">
+            <label class="hidden" for="artist-search">Search artists</label>
+            <input id="artist-search" type="search" name="q" {{with .Query}}value="{{.}}" {{end}}
+                placeholder="Search artists or members" required>
+            <button type="submit">🔍︎</button>
+        </form>
+    </header>
+
+    <main class="page">
+        <div class="results-header">
+            {{if .Query}}
+            <p class="muted">Search results for “{{.Query}}”</p>
+            {{else}}
+            <p class="muted">Search for artists, concert dates and locations</p>
+            {{end}}
+
+            <!-- View selector: no JavaScript required -->
+            <div class="view-picker">
+                <details>
+                    <summary>
+                        View: {{if eq .View "list"}}List{{else if eq .View "lanes"}}Lanes{{else}}Grid{{end}} ▾
+                    </summary>
+
+                    <nav class="view-menu" aria-label="Choose artist layout">
+                        {{if .Query}}
+                        <a href="/search?q={{.Query | urlquery}}&amp;view=grid">Grid view</a>
+                        <a href="/search?q={{.Query | urlquery}}&amp;view=list">List view</a>
+                        <a href="/search?q={{.Query | urlquery}}&amp;view=lanes">Lane view</a>
+                        {{else}}
+                        <a href="/?view=grid">Grid view</a>
+                        <a href="/?view=list">List view</a>
+                        <a href="/?view=lanes">Lane view</a>
+                        {{end}}
+                    </nav>
+                </details>
+            </div>
+        </div>
+
+        {{if .Artists}}
+        <div class="grid view-{{.View}}">
+            {{range .Artists}}
+            <a class="card" href="/artist?id={{.ID}}">
+                <div class="image">
+                    {{if .Image}}
+                    <img src="{{.Image}}" alt="{{.Name}}" loading="lazy">
+                    {{else}}
+                    <div class="placeholder" aria-hidden="true">♪</div>
+                    {{end}}
+                </div>
+
+                <div class="info">
+                    <h2>{{.Name}}</h2>
+                    <p>{{if eq (len .Members) 1}}Solo artist{{else}}Band{{end}}</p>
+                </div>
+            </a>
+            {{end}}
+        </div>
+        {{else}}
+        <div class="empty">
+            {{if .Query}}
+            <h2>No matching artists</h2>
+            <p>No artist results are currently available for this search.</p>
+            {{else}}
+            <h2>Artists are not available</h2>
+            <p>The artist list has not been provided by the server yet. Please try again later.</p>
+            {{end}}
+        </div>
+        {{end}}
+    </main>
+
+    <footer>
+        <a href="/">Groupie-Tracker</a>
+        <a href="https://reboot01.com/">Reboot01</a>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Artist details on Groupie Tracker.">
+    <title>{{.Artist.Name}} - Groupie Tracker</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+    <header>
+        <a class="brand" href="/">
+            <img src="/static/favicon.svg" alt="" aria-hidden="true">
+            <span>Groupie-Tracker</span>
+        </a>
+
+        <form class="search" action="/search" method="get" role="search">
+            <label class="hidden" for="artist-search">Search artists</label>
+            <input id="artist-search" type="search" name="q" placeholder="Search artists or members" required>
+            <button type="submit">🔍︎</button>
+        </form>
+    </header>
+
+    <main class="page">
+
+        <!-- Go Back button -->
+        <a class="back-button" href="/"
+            onclick="if (document.referrer && new URL(document.referrer).origin === window.location.origin) { history.back(); return false; }">
+            <span aria-hidden="true">←</span>
+            Go Back
+        </a>
+
+        <article class="detail">
+
+            {{if .Artist.Image}}
+            <img class="portrait" src="{{.Artist.Image}}" alt="{{.Artist.Name}}">
+            {{end}}
+
+            <div class="artist-info">
+
+                <p class="label">ARTIST PROFILE</p>
+                <h1>{{.Artist.Name}}</h1>
+
+                <div class="facts">
+                    <div>
+                        <span>Formed</span>
+                        <strong>{{.Artist.CreationDate}}</strong>
+                    </div>
+
+                    <div>
+                        <span>First album</span>
+                        <strong>{{formatDate .Artist.FirstAlbum}}</strong>
+                    </div>
+                </div>
+
+                {{if .Artist.Members}}
+                <section class="section">
+                    <h2>Members</h2>
+                    <ul class="tags">
+                        {{range .Artist.Members}}
+                        <li>{{.}}</li>
+                        {{end}}
+                    </ul>
+                </section>
+                {{end}}
+
+                {{if .Relation.DatesLocations}}
+                <section class="section">
+                    <h2>Concerts</h2>
+
+                    {{range $key, $value := .Relation.DatesLocations}}
+                    <div class="concert">
+                        <h3>{{formatLocation $key}}</h3>
+
+                        <ul class="tags">
+                            {{range $value}}
+                            <li>{{formatDate .}}</li>
+                            {{end}}
+                        </ul>
+                    </div>
+                    {{end}}
+                </section>
+                {{end}}
+
+                {{if .Locations}}
+                <section class="section">
+                    <h2>Locations</h2>
+
+                    <ul class="tags">
+                        {{range .Locations}}
+                            <li>{{formatLocation .}}</li>
+                        {{end}}
+                    </ul>
+                </section>
+                {{end}}
+
+                {{if .Dates}}
+                <section class="section">
+                    <h2>Concert Dates</h2>
+
+                    <ul class="tags">
+                        {{range .Dates}}
+                        <li>{{formatDate .}}</li>
+                        {{end}}
+                    </ul>
+                </section>
+                {{end}}
+
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <a href="/">Groupie-Tracker</a>
+        <a href="https://reboot01.com/">Reboot01</a>
+    </footer>
+
+</body>
+
+</html>
