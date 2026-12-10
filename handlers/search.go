@@ -38,7 +38,7 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	matches := api.Search(artists, relations, query)
-	
+
 	tmpl, err := template.ParseFiles("templates/index.html")
 	if err != nil {
 		RenderError(w, http.StatusInternalServerError,
@@ -54,6 +54,5 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 	if err := tmpl.Execute(w, data); err != nil {
 		RenderError(w, http.StatusInternalServerError,
 			"500 Internal Server Error")
-		return
 	}
 }

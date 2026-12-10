@@ -7,11 +7,11 @@ import (
 	"groupie-tracker/models"
 )
 
-// normalize makes comparison case-insensitive and ignores stray spaces.
-// It also turns "north_carolina-usa" into "north carolina usa".
+// normalize makes comparison case-insensitive and ignores stray spaces and commas.
+// It turns both "north_carolina-usa" and "North Carolina, USA" into "north carolina usa".
 func normalize(s string) string {
-	s = strings.ToLower(strings.TrimSpace(s))
-	return strings.NewReplacer("_", " ", "-", " ").Replace(s)
+	s = strings.NewReplacer("_", " ", "-", " ", ",", " ").Replace(strings.ToLower(s))
+	return strings.Join(strings.Fields(s), " ")
 }
 
 func matches(a models.Artist, rel models.Relation, q string) bool {

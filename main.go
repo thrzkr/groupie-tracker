@@ -3,7 +3,6 @@ package main
 import (
 	"log"
 	"net/http"
-	"os/exec"
 
 	"groupie-tracker/handlers"
 )
@@ -19,8 +18,6 @@ func main() {
 	mux.HandleFunc("/search", handlers.SearchHandler)
 
 	log.Println("Server running on http://localhost:8080")
-
-	exec.Command("cmd", "/c", "start", "http://localhost:8080").Start()
 
 	err := http.ListenAndServe(":8080", mux)
 	if err != nil {

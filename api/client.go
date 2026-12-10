@@ -7,14 +7,13 @@ import (
 	"time"
 )
 
-// BaseURL is a variable so tests can point it at a fake server.
-var BaseURL = "https://groupietrackers.01edu.ai/api"
+const baseURL = "https://groupietrackers.01edu.ai/api"
 
 var client = &http.Client{Timeout: 10 * time.Second}
 
-// fetchJSON GETs BaseURL+path and decodes the JSON response into target.
+// fetchJSON GETs baseURL+path and decodes the JSON response into target.
 func fetchJSON(path string, target any) error {
-	resp, err := client.Get(BaseURL + path)
+	resp, err := client.Get(baseURL + path)
 	if err != nil {
 		return fmt.Errorf("request %s: %w", path, err)
 	}

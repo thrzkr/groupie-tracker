@@ -19,8 +19,5 @@ func RenderError(w http.ResponseWriter, statusCode int, message string) {
 		"Message":    message,
 	}
 
-	err = tmpl.Execute(w, data)
-	if err != nil {
-		return
-	}
+	tmpl.Execute(w, data)
 }

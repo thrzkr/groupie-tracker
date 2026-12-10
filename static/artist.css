@@ -1,3 +1,25 @@
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 4px 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.breadcrumb a {
+    color: var(--muted);
+}
+
+.breadcrumb a:hover {
+    color: var(--text);
+    text-decoration: underline;
+}
+
+.breadcrumb [aria-current] {
+    color: var(--text);
+}
+
 .artist-page {
     padding: 0;
     overflow: hidden;
@@ -18,7 +40,7 @@
     position: absolute;
     inset: -60px;
     z-index: -1;
-    background: var(--hero-image) center / cover, #1e3a5f;
+    background: var(--hero-image) center / cover, var(--bottle-green);
     filter: blur(60px) brightness(.55);
     content: "";
 }
@@ -46,7 +68,7 @@
     height: 24px;
     place-items: center;
     background: var(--accent);
-    color: black;
+    color: var(--bone);
     border-radius: 8px;
     corner-shape: squircle;
 }
@@ -67,32 +89,9 @@
     padding: 24px 32px 32px;
 }
 
-.actions {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.back-button {
-    display: grid;
-    width: 56px;
-    height: 56px;
-    place-items: center;
-    background: var(--accent);
-    color: black;
-    font-size: 24px;
-    transition: transform .2s;
-    border-radius: 50%;
-}
-
-.back-button:hover,
-.back-button:focus-visible {
-    transform: scale(1.06);
-}
-
 .pill {
     padding: 6px 16px;
-    border: 1px solid rgba(255, 255, 255, .3);
+    border: 1px solid color-mix(in srgb, var(--bone) 30%, transparent);
     font-size: 14px;
     font-weight: bold;
     border-radius: 14px;
@@ -103,8 +102,23 @@
     margin-top: 32px;
 }
 
+.artist-body > .section:first-child {
+    margin-top: 0;
+}
+
 .section h2 {
     margin: 0 0 12px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.section-title h2 {
+    margin: 0;
 }
 
 .tags,
@@ -128,13 +142,34 @@
     corner-shape: squircle;
 }
 
+.tags a {
+    display: block;
+    margin: -6px -14px;
+    padding: 6px 14px;
+    color: inherit;
+}
+
+.track-title a {
+    color: inherit;
+}
+
+.tags a,
+.track-title a {
+    transition: color .2s;
+}
+
+.tags a:hover,
+.track-title a:hover {
+    color: var(--accent);
+}
+
 .track-list {
     counter-reset: track;
 }
 
 .track {
     display: grid;
-    grid-template-columns: 32px 48px 1fr;
+    grid-template-columns: 32px 48px 1fr 28px;
     align-items: center;
     gap: 14px;
     padding: 8px 16px;
@@ -145,12 +180,49 @@
 
 .track::before {
     color: var(--muted);
+    margin-right: 8px;
     content: counter(track);
     text-align: right;
 }
 
+.like {
+    display: grid;
+    order: 1;
+    place-items: center;
+    cursor: pointer;
+}
+
+.like svg {
+    width: 24px;
+    height: 24px;
+    fill: transparent;
+    stroke: var(--muted);
+    stroke-width: 2;
+    transition: fill .2s, stroke .2s, transform .2s;
+}
+
+.like:hover svg {
+    stroke: var(--text);
+    transform: scale(1.1);
+}
+
+.like:active svg {
+    transform: scale(.9);
+}
+
+.like input:checked + svg {
+    fill: var(--vermillion);
+    stroke: var(--vermillion);
+}
+
+.like input:focus-visible + svg {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
 .track:hover {
-    background: rgba(255, 255, 255, .08);
+    background: color-mix(in srgb, var(--bone) 8%, transparent);
 }
 
 .track-icon,
@@ -211,9 +283,13 @@
     }
 
     .track {
-        grid-template-columns: 20px 40px 1fr;
-        gap: 12px;
+        grid-template-columns: 24px 40px 1fr 24px;
+        gap: 10px;
         padding: 8px 4px;
+    }
+
+    .track::before {
+        margin-right: 6px;
     }
 
     .track-icon,

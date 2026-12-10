@@ -21,12 +21,10 @@ type Relation struct {
 }
 
 type Location struct {
-	ID        int      `json:"id"`
 	Locations []string `json:"locations"`
 }
 
 type Dates struct {
-	ID    int      `json:"id"`
 	Dates []string `json:"dates"`
 }
 
@@ -69,9 +67,6 @@ func FormatLocation(value string) string {
 func titleLocationWords(value string) string {
 	words := strings.Fields(strings.ReplaceAll(value, "_", " "))
 	for i, word := range words {
-		if word == "" {
-			continue
-		}
 		words[i] = strings.ToUpper(word[:1]) + strings.ToLower(word[1:])
 	}
 	return strings.Join(words, " ")

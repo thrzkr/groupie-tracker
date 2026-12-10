@@ -39,13 +39,7 @@ go run .
 
 The server starts on port `8080`.
 
-On Windows, your default browser should open automatically to:
-
-```text
-http://localhost:8080
-```
-
-You can also open any browser and navigate directly to:
+Open any browser and go to:
 
 ```text
 http://localhost:8080
@@ -66,7 +60,21 @@ go test ./... -v
 - **Artist page:** a banner tinted by the artist's own image, the formation year, first album and member count, the members, a numbered list of concerts (one row per date and city, oldest first, each with the country's square flag), and all locations and dates.
 - **Error page:** a large status code, the reason, and a button back to the artists.
 - **Responsive:** 4 columns on wide screens, 3 on tablets and 2 on phones; the header, banner and concert list shrink to fit small screens.
-- **Liquid glass header:** the logo and search bar are frosted glass pills, and the header stays pinned to the top while scrolling.
+- **Liquid glass header:** the logo and search bar are frosted glass, and the header stays pinned to the top while scrolling.
+- **Easy navigation:** `Alt+S` focuses the search bar, concert cities link to related artists, and the artist page remembers the search you came from (breadcrumb).
+
+## Shneiderman's 8 Golden Rules
+
+| Rule | How Groupie Tracker follows it |
+|---|---|
+| **Strive for consistency** | Every page (home, search, artist, error) shares the same header, search bar, footer, colours, fonts and button styles from `static/styles.css`. |
+| **Enable frequent users to use shortcuts** | `Alt+S` jumps to the search bar (`accesskey`). Concert cities are links that search for related artists in one click. |
+| **Offer informative feedback** | Hover, focus and pressed states on every card, link and button; the search bar border turns green while typing; result counts (“2 artists”, “19 concerts”). |
+| **Design dialogue to yield closure** | A search ends on a page titled with the query and the number of results; an artist page shows a breadcrumb (Artists › Results for “query” › Artist) so the user always knows where they are. |
+| **Offer simple error handling** | The search box can't be submitted empty; a search with no matches explains what to try and offers “Show all artists”; invalid pages show a clear error page with a way back. Searches ignore case, extra spaces and commas, so “Lyon, France” works. |
+| **Permit easy reversal of actions** | “Clear search” on every results page; the artist page's breadcrumb returns to the search results the user came from (or to all artists). |
+| **Support internal locus of control** | Nothing happens without the user's action: no pop-ups, redirects or auto-playing content, no browser autocomplete dropdown, and no overscroll bounce. |
+| **Reduce short-term memory load** | The query stays in the search bar on the results and artist pages; the breadcrumb names the previous page; concerts list the city and date together in one row. |
 
 ## Project Structure
 

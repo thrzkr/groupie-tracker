@@ -27,6 +27,7 @@ func TestSearch(t *testing.T) {
 		{"creation year", "1970", 1},
 		{"first album year", "1973", 1},
 		{"location", "north carolina", 1},
+		{"location as displayed", "North Carolina, USA", 1},
 		{"no match", "zzzz", 0},
 		{"empty query returns all", "", 2},
 	}

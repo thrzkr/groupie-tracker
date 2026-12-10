@@ -1,12 +1,19 @@
 :root {
-    --accent: lime;
-    --accent-hover: #7dff7d;
-    --text: whitesmoke;
-    --muted: #8e8e93;
-    --panel: #181818;
-    --tile: #242424;
-    --glass: rgba(255, 255, 255, .1);
-    --glass-border: rgba(255, 255, 255, .18);
+    --bottle-green: #0f372b;
+    --bone: #efe7da;
+    --vermillion: #e8392b;
+
+    --bg: var(--bottle-green);
+    --accent: var(--vermillion);
+    --accent-hover: color-mix(in srgb, var(--vermillion), var(--bone) 20%);
+    --text: var(--bone);
+    --muted: color-mix(in srgb, var(--bone) 65%, var(--bottle-green));
+    --panel: color-mix(in srgb, var(--bottle-green), black 30%);
+    --tile: color-mix(in srgb, var(--bottle-green), var(--bone) 10%);
+    --hover: color-mix(in srgb, var(--bottle-green), var(--bone) 16%);
+    --line: color-mix(in srgb, var(--bone) 18%, transparent);
+    --glass: color-mix(in srgb, var(--bone) 10%, transparent);
+    --glass-border: color-mix(in srgb, var(--bone) 20%, transparent);
 }
 
 * {
@@ -25,7 +32,7 @@ body {
     min-height: 100vh;
     margin: auto;
     padding: 0 24px;
-    background: black;
+    background: var(--bg);
     color: var(--text);
     font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
@@ -64,7 +71,7 @@ a {
     gap: 8px;
     padding: 12px 24px;
     background: var(--accent);
-    color: black;
+    color: var(--bone);
     font-weight: bold;
     transition: background-color .2s, transform .2s;
     border-radius: 100px;
@@ -74,6 +81,16 @@ a {
 .button:focus-visible {
     background: var(--accent-hover);
     transform: translateY(-1px);
+}
+
+.button:active,
+.search button:active {
+    transform: scale(.95);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 header {
@@ -99,7 +116,7 @@ header {
 
 .brand:hover,
 .search:hover {
-    border-color: rgba(255, 255, 255, .35);
+    border-color: color-mix(in srgb, var(--bone) 40%, transparent);
 }
 
 .brand {
@@ -107,7 +124,7 @@ header {
     align-items: center;
     gap: 10px;
     padding: 6px 22px 6px 6px;
-    color: white;
+    color: var(--text);
     font-size: 32px;
     font-weight: bold;
     white-space: nowrap;
@@ -117,7 +134,7 @@ header {
     width: 44px;
     height: 44px;
     padding: 5px;
-    background: white;
+    background: var(--bone);
     transition: transform .3s;
     border-radius: 50%;
 }
@@ -140,7 +157,7 @@ header {
 .search button {
     border: 0;
     background: transparent;
-    color: white;
+    color: var(--text);
     font: inherit;
 }
 
@@ -152,7 +169,7 @@ header {
 }
 
 .search input::placeholder {
-    color: white;
+    color: var(--text);
 }
 
 .search button {
@@ -168,7 +185,7 @@ header {
 
 .search button:hover,
 .search button:focus-visible {
-    background: rgba(255, 255, 255, .2);
+    background: color-mix(in srgb, var(--bone) 20%, transparent);
 }
 
 .page {
@@ -183,17 +200,12 @@ footer {
     justify-content: space-between;
     margin-top: 24px;
     padding: 20px;
-    border-top: 1px solid #222;
+    border-top: 1px solid var(--line);
     font-size: 14px;
-    color: white;
 }
 
 footer a {
-    color: white;
-}
-
-footer a:hover {
-    color: white;
+    color: var(--text);
 }
 
 @media (max-width: 760px) {

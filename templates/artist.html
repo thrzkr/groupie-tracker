@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Artist details on Groupie Tracker.">
     <title>{{.Artist.Name}} - Groupie Tracker</title>
-    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v=2">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
     <link rel="stylesheet" href="/static/styles.css">
     <link rel="stylesheet" href="/static/artist.css">
@@ -15,16 +15,27 @@
 <body>
     <header>
         <a class="brand" href="/">
-            <img src="/static/favicon.svg" alt="" aria-hidden="true">
+            <img src="/static/favicon.svg?v=2" alt="" aria-hidden="true">
             <span>Groupie-Tracker</span>
         </a>
 
         <form class="search" action="/search" method="get" role="search">
             <label class="hidden" for="artist-search">Search artists</label>
-            <input id="artist-search" type="search" name="q" autocomplete="off" placeholder="Search artists or members" required>
-            <button type="submit">🔍︎</button>
+            <input id="artist-search" type="search" name="q" autocomplete="off" {{with .Query}}value="{{.}}" {{end}}
+                accesskey="s" title="Search (shortcut: Alt+S)" placeholder="Search artists or members" required>
+            <button type="submit" aria-label="Search">🔍︎</button>
         </form>
     </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Artists</a>
+        <span aria-hidden="true">›</span>
+        {{if .Query}}
+        <a href="/search?q={{.Query}}">Results for “{{.Query}}”</a>
+        <span aria-hidden="true">›</span>
+        {{end}}
+        <span aria-current="page">{{.Artist.Name}}</span>
+    </nav>
 
     <main class="page artist-page">
 
@@ -34,7 +45,7 @@
             <img class="portrait" src="{{.Artist.Image}}" alt="{{.Artist.Name}}">
             {{end}}
 
-            <div class="hero-text">
+            <div>
                 <h1>{{.Artist.Name}}</h1>
                 <p class="hero-kind">
                     <span class="hero-badge" aria-hidden="true">♪</span>
@@ -52,16 +63,6 @@
 
         <div class="artist-body">
 
-            <!-- Action row -->
-            <div class="actions">
-                <a class="back-button" href="/" aria-label="Back to all artists">
-                    <span aria-hidden="true">←</span>
-                </a>
-                {{with .Concerts}}
-                <span class="pill">{{len .}} {{if eq (len .) 1}}concert{{else}}concerts{{end}}</span>
-                {{end}}
-            </div>
-
             {{if .Artist.Members}}
             <section class="section">
                 <h2>Members</h2>
@@ -75,18 +76,25 @@
 
             {{if .Concerts}}
             <section class="section">
-                <h2>Concerts</h2>
+                <div class="section-title">
+                    <h2>Concerts</h2>
+                    <span class="pill">{{len .Concerts}} {{if eq (len .Concerts) 1}}concert{{else}}concerts{{end}}</span>
+                </div>
 
                 <ol class="track-list">
                     {{range .Concerts}}
                     <li class="track">
+                        <label class="like" title="Like this concert">
+                            <input class="hidden" type="checkbox" aria-label="Like {{formatLocation .Location}}, {{formatDate .Date}}">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.5 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.5 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>
+                        </label>
                         {{with countryCode .Location}}
-                        <span class="track-icon flag fi fi-{{.}} fis" aria-hidden="true"></span>
+                        <span class="track-icon fi fi-{{.}} fis" aria-hidden="true"></span>
                         {{else}}
                         <span class="track-icon" aria-hidden="true">📍</span>
                         {{end}}
                         <div class="track-title">
-                            <h3>{{formatLocation .Location}}</h3>
+                            <h3><a href="/search?q={{formatLocation .Location}}" title="Find artists who played here">{{formatLocation .Location}}</a></h3>
                             <p>{{formatDate .Date}}</p>
                         </div>
                     </li>
@@ -101,7 +109,7 @@
                     <h2>Locations</h2>
                     <ul class="tags">
                         {{range .Locations}}
-                        <li>{{formatLocation .}}</li>
+                        <li><a href="/search?q={{formatLocation .}}" title="Find artists who played here">{{formatLocation .}}</a></li>
                         {{end}}
                     </ul>
                 </section>

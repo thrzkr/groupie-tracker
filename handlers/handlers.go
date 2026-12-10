@@ -5,6 +5,7 @@ import (
 	"html/template"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"groupie-tracker/api"
 	"groupie-tracker/models"
@@ -37,23 +38,20 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 
 	data := map[string]any{
 		"Artists": artists,
-		"Query":   "",
 	}
 
 	if err := tmpl.Execute(w, data); err != nil {
 		RenderError(w, http.StatusInternalServerError,
 			"500 Internal Server Error")
-		return
 	}
 }
 
 type artistPageData struct {
-	ID        int
 	Artist    models.Artist
-	Relation  models.Relation
 	Concerts  []models.Concert
 	Locations []string
 	Dates     []string
+	Query     string
 }
 
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
@@ -121,17 +119,15 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	data := artistPageData{
-		ID:        id,
 		Artist:    artist,
-		Relation:  relation,
 		Concerts:  models.Concerts(relation),
 		Locations: locations.Locations,
 		Dates:     dates.Dates,
+		Query:     strings.TrimSpace(r.URL.Query().Get("q")),
 	}
 
 	if err := tmpl.Execute(w, data); err != nil {
 		RenderError(w, http.StatusInternalServerError,
 			"500 Internal Server Error")
-		return
 	}
 }
