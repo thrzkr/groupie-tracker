@@ -21,7 +21,7 @@
 
         <form class="search" action="/search" method="get" role="search">
             <label class="hidden" for="artist-search">Search artists</label>
-            <input id="artist-search" type="search" name="q" placeholder="Search artists or members" required>
+            <input id="artist-search" type="search" name="q" autocomplete="off" placeholder="Search artists or members" required>
             <button type="submit">🔍︎</button>
         </form>
     </header>
@@ -41,7 +41,7 @@
                     {{if eq (len .Artist.Members) 1}}Solo artist{{else}}Band{{end}}
                 </p>
                 <p class="hero-meta">
-                    Formed {{.Artist.CreationDate}}
+                    Since {{.Artist.CreationDate}}
                     <span aria-hidden="true">·</span>
                     First album {{formatDate .Artist.FirstAlbum}}
                     <span aria-hidden="true">·</span>

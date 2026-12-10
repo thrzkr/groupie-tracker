@@ -19,7 +19,7 @@
 
         <form class="search" action="/search" method="get" role="search">
             <label class="hidden" for="artist-search">Search artists</label>
-            <input id="artist-search" type="search" name="q" {{with .Query}}value="{{.}}" {{end}}
+            <input id="artist-search" type="search" name="q" autocomplete="off" {{with .Query}}value="{{.}}" {{end}}
                 placeholder="Search artists or members" required>
             <button type="submit">🔍︎</button>
         </form>
