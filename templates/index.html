@@ -7,6 +7,7 @@
     <title>Groupie-Tracker</title>
     <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
     <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/index.css">
 </head>
 
 <body>
@@ -26,36 +27,24 @@
 
     <main class="page">
         <div class="results-header">
-            {{if .Query}}
-            <p class="muted">Search results for “{{.Query}}”</p>
-            {{else}}
-            <p class="muted">Search for artists, concert dates and locations</p>
-            {{end}}
-
-            <!-- View selector: no JavaScript required -->
-            <div class="view-picker">
-                <details>
-                    <summary>
-                        View: {{if eq .View "list"}}List{{else if eq .View "lanes"}}Lanes{{else}}Grid{{end}} ▾
-                    </summary>
-
-                    <nav class="view-menu" aria-label="Choose artist layout">
-                        {{if .Query}}
-                        <a href="/search?q={{.Query | urlquery}}&amp;view=grid">Grid view</a>
-                        <a href="/search?q={{.Query | urlquery}}&amp;view=list">List view</a>
-                        <a href="/search?q={{.Query | urlquery}}&amp;view=lanes">Lane view</a>
-                        {{else}}
-                        <a href="/?view=grid">Grid view</a>
-                        <a href="/?view=list">List view</a>
-                        <a href="/?view=lanes">Lane view</a>
-                        {{end}}
-                    </nav>
-                </details>
+            <div>
+                {{if .Query}}
+                <p class="label">SEARCH RESULTS</p>
+                <h1>“{{.Query}}”</h1>
+                {{else}}
+                <p class="label">BROWSE</p>
+                <h1>Artists</h1>
+                <p class="muted">Search for artists, concert dates and locations</p>
+                {{end}}
             </div>
+
+            {{with .Artists}}
+            <p class="count">{{len .}} {{if eq (len .) 1}}artist{{else}}artists{{end}}</p>
+            {{end}}
         </div>
 
         {{if .Artists}}
-        <div class="grid view-{{.View}}">
+        <div class="grid">
             {{range .Artists}}
             <a class="card" href="/artist?id={{.ID}}">
                 <div class="image">
@@ -75,9 +64,11 @@
         </div>
         {{else}}
         <div class="empty">
+            <div class="empty-icon" aria-hidden="true">♪</div>
             {{if .Query}}
             <h2>No matching artists</h2>
             <p>No artist results are currently available for this search.</p>
+            <a class="button" href="/">Show all artists</a>
             {{else}}
             <h2>Artists are not available</h2>
             <p>The artist list has not been provided by the server yet. Please try again later.</p>

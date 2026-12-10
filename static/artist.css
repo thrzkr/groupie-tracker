@@ -1,0 +1,228 @@
+.artist-page {
+    padding: 0;
+    overflow: hidden;
+}
+
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    min-height: 340px;
+    padding: 32px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero::before {
+    position: absolute;
+    inset: -60px;
+    z-index: -1;
+    background: var(--hero-image) center / cover, #1e3a5f;
+    filter: blur(60px) brightness(.55);
+    content: "";
+}
+
+.portrait {
+    width: 232px;
+    height: 232px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, .6);
+}
+
+.hero-kind {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.hero-badge {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: black;
+}
+
+.hero h1 {
+    margin: 0 0 16px;
+    font-size: clamp(40px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 1;
+    overflow-wrap: anywhere;
+}
+
+.hero-meta {
+    margin: 0;
+}
+
+.artist-body {
+    padding: 24px 32px 32px;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.back-button {
+    display: grid;
+    width: 56px;
+    height: 56px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: black;
+    font-size: 24px;
+    transition: transform .2s;
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+    transform: scale(1.06);
+}
+
+.pill {
+    padding: 6px 16px;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.section {
+    margin-top: 32px;
+}
+
+.section h2 {
+    margin: 0 0 12px;
+}
+
+.tags,
+.track-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags li {
+    padding: 6px 14px;
+    border-radius: 100px;
+    background: var(--tile);
+    font-size: 14px;
+}
+
+.track-list {
+    counter-reset: track;
+}
+
+.track {
+    display: grid;
+    grid-template-columns: 32px 48px 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    counter-increment: track;
+}
+
+.track::before {
+    color: var(--muted);
+    content: counter(track);
+    text-align: right;
+}
+
+.track:hover {
+    background: rgba(255, 255, 255, .08);
+}
+
+.track-icon,
+.track-icon.fi {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 6px;
+    background-color: var(--tile);
+    background-size: cover;
+    font-size: 20px;
+}
+
+.track-title {
+    min-width: 0;
+}
+
+.track-title h3,
+.track-title p {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.track-title h3 {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.track-title p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+@media (max-width: 760px) {
+    .hero {
+        flex-direction: column;
+        align-items: center;
+        min-height: 0;
+        text-align: center;
+    }
+
+    .hero-kind {
+        justify-content: center;
+    }
+
+    .artist-body {
+        padding: 20px;
+    }
+
+    .track {
+        grid-template-columns: 20px 40px 1fr;
+        gap: 12px;
+        padding: 8px 4px;
+    }
+
+    .track-icon,
+    .track-icon.fi {
+        width: 40px;
+        height: 40px;
+    }
+
+    .portrait {
+        width: 160px;
+        height: 160px;
+    }
+
+    .columns {
+        grid-template-columns: 1fr;
+    }
+}

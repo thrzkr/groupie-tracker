@@ -7,7 +7,9 @@
     <meta name="description" content="Artist details on Groupie Tracker.">
     <title>{{.Artist.Name}} - Groupie Tracker</title>
     <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
     <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/artist.css">
 </head>
 
 <body>
@@ -24,74 +26,82 @@
         </form>
     </header>
 
-    <main class="page">
+    <main class="page artist-page">
 
-        <!-- Go Back button -->
-        <a class="back-button" href="/"
-            onclick="if (document.referrer && new URL(document.referrer).origin === window.location.origin) { history.back(); return false; }">
-            <span aria-hidden="true">←</span>
-            Go Back
-        </a>
-
-        <article class="detail">
-
+        <!-- Hero banner: tinted by a blurred copy of the artist image -->
+        <section class="hero" {{with .Artist.Image}}style="--hero-image: url('{{.}}')" {{end}}>
             {{if .Artist.Image}}
             <img class="portrait" src="{{.Artist.Image}}" alt="{{.Artist.Name}}">
             {{end}}
 
-            <div class="artist-info">
-
-                <p class="label">ARTIST PROFILE</p>
+            <div class="hero-text">
                 <h1>{{.Artist.Name}}</h1>
+                <p class="hero-kind">
+                    <span class="hero-badge" aria-hidden="true">♪</span>
+                    {{if eq (len .Artist.Members) 1}}Solo artist{{else}}Band{{end}}
+                </p>
+                <p class="hero-meta">
+                    Formed {{.Artist.CreationDate}}
+                    <span aria-hidden="true">·</span>
+                    First album {{formatDate .Artist.FirstAlbum}}
+                    <span aria-hidden="true">·</span>
+                    {{len .Artist.Members}} {{if eq (len .Artist.Members) 1}}member{{else}}members{{end}}
+                </p>
+            </div>
+        </section>
 
-                <div class="facts">
-                    <div>
-                        <span>Formed</span>
-                        <strong>{{.Artist.CreationDate}}</strong>
-                    </div>
+        <div class="artist-body">
 
-                    <div>
-                        <span>First album</span>
-                        <strong>{{formatDate .Artist.FirstAlbum}}</strong>
-                    </div>
-                </div>
-
-                {{if .Artist.Members}}
-                <section class="section">
-                    <h2>Members</h2>
-                    <ul class="tags">
-                        {{range .Artist.Members}}
-                        <li>{{.}}</li>
-                        {{end}}
-                    </ul>
-                </section>
+            <!-- Action row -->
+            <div class="actions">
+                <a class="back-button" href="/" aria-label="Back to all artists">
+                    <span aria-hidden="true">←</span>
+                </a>
+                {{with .Concerts}}
+                <span class="pill">{{len .}} {{if eq (len .) 1}}concert{{else}}concerts{{end}}</span>
                 {{end}}
+            </div>
 
-                {{if .Relation.DatesLocations}}
-                <section class="section">
-                    <h2>Concerts</h2>
-
-                    {{range $key, $value := .Relation.DatesLocations}}
-                    <div class="concert">
-                        <h3>{{formatLocation $key}}</h3>
-
-                        <ul class="tags">
-                            {{range $value}}
-                            <li>{{formatDate .}}</li>
-                            {{end}}
-                        </ul>
-                    </div>
+            {{if .Artist.Members}}
+            <section class="section">
+                <h2>Members</h2>
+                <ul class="tags">
+                    {{range .Artist.Members}}
+                    <li>{{.}}</li>
                     {{end}}
-                </section>
-                {{end}}
+                </ul>
+            </section>
+            {{end}}
 
+            {{if .Concerts}}
+            <section class="section">
+                <h2>Concerts</h2>
+
+                <ol class="track-list">
+                    {{range .Concerts}}
+                    <li class="track">
+                        {{with countryCode .Location}}
+                        <span class="track-icon flag fi fi-{{.}} fis" aria-hidden="true"></span>
+                        {{else}}
+                        <span class="track-icon" aria-hidden="true">📍</span>
+                        {{end}}
+                        <div class="track-title">
+                            <h3>{{formatLocation .Location}}</h3>
+                            <p>{{formatDate .Date}}</p>
+                        </div>
+                    </li>
+                    {{end}}
+                </ol>
+            </section>
+            {{end}}
+
+            <div class="columns">
                 {{if .Locations}}
                 <section class="section">
                     <h2>Locations</h2>
-
                     <ul class="tags">
                         {{range .Locations}}
-                            <li>{{formatLocation .}}</li>
+                        <li>{{formatLocation .}}</li>
                         {{end}}
                     </ul>
                 </section>
@@ -100,7 +110,6 @@
                 {{if .Dates}}
                 <section class="section">
                     <h2>Concert Dates</h2>
-
                     <ul class="tags">
                         {{range .Dates}}
                         <li>{{formatDate .}}</li>
@@ -108,9 +117,9 @@
                     </ul>
                 </section>
                 {{end}}
-
             </div>
-        </article>
+
+        </div>
     </main>
 
     <footer>

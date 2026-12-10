@@ -10,16 +10,6 @@ import (
 	"groupie-tracker/models"
 )
 
-// validView accepts supported layouts and defaults to grid.
-func validView(view string) string {
-	switch view {
-	case "list", "lanes":
-		return view
-	default:
-		return "grid"
-	}
-}
-
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		RenderError(w, http.StatusNotFound, "404 Page Not Found")
@@ -47,7 +37,6 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 
 	data := map[string]any{
 		"Artists": artists,
-		"View":    validView(r.URL.Query().Get("view")),
 		"Query":   "",
 	}
 
@@ -62,6 +51,7 @@ type artistPageData struct {
 	ID        int
 	Artist    models.Artist
 	Relation  models.Relation
+	Concerts  []models.Concert
 	Locations []string
 	Dates     []string
 }
@@ -122,6 +112,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.New("artist.html").Funcs(template.FuncMap{
 		"formatDate":     models.FormatDate,
 		"formatLocation": models.FormatLocation,
+		"countryCode":    models.CountryCode,
 	}).ParseFiles("templates/artist.html")
 	if err != nil {
 		RenderError(w, http.StatusInternalServerError,
@@ -133,6 +124,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		ID:        id,
 		Artist:    artist,
 		Relation:  relation,
+		Concerts:  models.Concerts(relation),
 		Locations: locations.Locations,
 		Dates:     dates.Dates,
 	}

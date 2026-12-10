@@ -1,0 +1,152 @@
+.results-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 16px 0 20px;
+}
+
+.results-header p,
+.results-header h1 {
+    margin: 0;
+}
+
+.results-header h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+.count {
+    padding: 6px 14px;
+    border-radius: 100px;
+    background: var(--tile);
+    font-size: 14px;
+}
+
+.empty {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 56px 24px;
+    border: 1px dashed #333;
+    border-radius: 24px;
+    text-align: center;
+}
+
+.empty h2,
+.empty p {
+    margin: 0;
+}
+
+.empty p {
+    color: var(--muted);
+}
+
+.empty-icon {
+    display: grid;
+    width: 72px;
+    height: 72px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--tile);
+    font-size: 32px;
+}
+
+.empty .button {
+    margin-top: 12px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.card {
+    display: block;
+    padding: 20px;
+    border-radius: 36px;
+    color: white;
+    transition: background-color .2s, transform .3s;
+}
+
+.card:hover,
+.card:focus-visible {
+    background: #282828;
+    transform: scale(1.04);
+}
+
+.card img,
+.placeholder {
+    display: grid;
+    width: 100%;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--tile);
+    object-fit: cover;
+    font-size: 32px;
+}
+
+.info {
+    padding: 10px 4px 4px;
+}
+
+.info h2,
+.info p {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.info h2 {
+    font-size: 17px;
+}
+
+.info h2:hover,
+.card:focus-visible h2 {
+    text-decoration: underline;
+}
+
+.info p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+@media (max-width: 1000px) {
+    .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 460px) {
+    .grid {
+        gap: 4px;
+    }
+
+    .card {
+        padding: 10px;
+        border-radius: 24px;
+    }
+
+    .info h2 {
+        font-size: 15px;
+    }
+
+    .info p {
+        font-size: 13px;
+    }
+
+    .results-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

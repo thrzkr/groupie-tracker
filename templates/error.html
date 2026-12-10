@@ -7,14 +7,27 @@
     <title>Error {{.StatusCode}} - Groupie-Tracker</title>
     <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
     <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/error.css">
 </head>
 <body>
-    <header></header>
+    <header>
+        <a class="brand" href="/">
+            <img src="/static/favicon.svg" alt="" aria-hidden="true">
+            <span>Groupie-Tracker</span>
+        </a>
+    </header>
+
     <main class="error_page">
+        <p class="error-code" aria-hidden="true">{{.StatusCode}}</p>
         <p class="label">OOPS, SOMETHING WENT WRONG</p>
-        <h1>Error {{.StatusCode}}...</h1>
+        <h1>Error {{.StatusCode}}</h1>
         <p class="muted">{{.Message}}</p>
         <a class="button" href="/">Back to the artists <span aria-hidden="true">→</span></a>
     </main>
+
+    <footer>
+        <a href="/">Groupie-Tracker</a>
+        <a href="https://reboot01.com/">Reboot01</a>
+    </footer>
 </body>
 </html>

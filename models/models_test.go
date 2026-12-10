@@ -44,3 +44,28 @@ func TestFormatLocation(t *testing.T) {
 		})
 	}
 }
+
+func TestConcerts(t *testing.T) {
+	relation := Relation{DatesLocations: map[string][]string{
+		"osaka-japan":         {"28-01-2020", "*05-12-2019"},
+		"dunedin-new_zealand": {"10-02-2020"},
+		"london-uk":           {"28-01-2020"},
+	}}
+
+	want := []Concert{
+		{"osaka-japan", "*05-12-2019"},
+		{"london-uk", "28-01-2020"},
+		{"osaka-japan", "28-01-2020"},
+		{"dunedin-new_zealand", "10-02-2020"},
+	}
+
+	got := Concerts(relation)
+	if len(got) != len(want) {
+		t.Fatalf("Concerts() returned %d concerts, want %d", len(got), len(want))
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Errorf("Concerts()[%d] = %+v, want %+v", i, got[i], want[i])
+		}
+	}
+}

@@ -2,6 +2,7 @@ package models
 
 import (
 	"fmt"
+	"sort"
 	"strings"
 	"time"
 )
@@ -82,4 +83,103 @@ func titleCountry(value string) string {
 		return strings.ToUpper(value)
 	}
 	return titleLocationWords(value)
+}
+
+// countryCodes maps the country part of an API location key
+// (e.g. "new_zealand" in "dunedin-new_zealand") to its ISO 3166-1 alpha-2 code.
+var countryCodes = map[string]string{
+	"argentina":            "ar",
+	"australia":            "au",
+	"austria":              "at",
+	"belarus":              "by",
+	"belgium":              "be",
+	"brasil":               "br",
+	"brazil":               "br",
+	"canada":               "ca",
+	"chile":                "cl",
+	"china":                "cn",
+	"colombia":             "co",
+	"costa_rica":           "cr",
+	"curacao":              "cw",
+	"czech_republic":       "cz",
+	"denmark":              "dk",
+	"finland":              "fi",
+	"france":               "fr",
+	"french_polynesia":     "pf",
+	"germany":              "de",
+	"greece":               "gr",
+	"hungary":              "hu",
+	"india":                "in",
+	"indonesia":            "id",
+	"ireland":              "ie",
+	"italy":                "it",
+	"japan":                "jp",
+	"korea":                "kr",
+	"mexico":               "mx",
+	"netherlands":          "nl",
+	"new_caledonia":        "nc",
+	"new_zealand":          "nz",
+	"norway":               "no",
+	"peru":                 "pe",
+	"philippine":           "ph",
+	"philippines":          "ph",
+	"poland":               "pl",
+	"portugal":             "pt",
+	"qatar":                "qa",
+	"romania":              "ro",
+	"saudi_arabia":         "sa",
+	"slovakia":             "sk",
+	"spain":                "es",
+	"sweden":               "se",
+	"switzerland":          "ch",
+	"taiwan":               "tw",
+	"thailand":             "th",
+	"uk":                   "gb",
+	"united_arab_emirates": "ae",
+	"us":                   "us",
+	"usa":                  "us",
+}
+
+// CountryCode returns the lowercase ISO country code for an API location key
+// such as "dunedin-new_zealand", or "" when the country is unknown.
+func CountryCode(location string) string {
+	parts := strings.SplitN(strings.TrimSpace(location), "-", 2)
+	if len(parts) != 2 {
+		return ""
+	}
+	return countryCodes[strings.ToLower(parts[1])]
+}
+
+// Concert is a single show: one date in one location.
+type Concert struct {
+	Location string
+	Date     string
+}
+
+// Concerts splits a relation into one Concert per date, oldest first.
+// Shows on the same day are ordered by location.
+func Concerts(relation Relation) []Concert {
+	var concerts []Concert
+	for location, dates := range relation.DatesLocations {
+		for _, date := range dates {
+			concerts = append(concerts, Concert{Location: location, Date: date})
+		}
+	}
+
+	sort.Slice(concerts, func(i, j int) bool {
+		a, b := parseDate(concerts[i].Date), parseDate(concerts[j].Date)
+		if !a.Equal(b) {
+			return a.Before(b)
+		}
+		return concerts[i].Location < concerts[j].Location
+	})
+
+	return concerts
+}
+
+// parseDate reads an API date (DD-MM-YYYY, sometimes with a leading "*").
+// Unreadable dates return the zero time and sort first.
+func parseDate(value string) time.Time {
+	date, _ := time.Parse("02-01-2006", strings.TrimPrefix(strings.TrimSpace(value), "*"))
+	return date
 }

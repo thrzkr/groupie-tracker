@@ -49,7 +49,6 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 	data := map[string]any{
 		"Query":   query,
 		"Artists": matches,
-		"View":    validView(r.URL.Query().Get("view")),
 	}
 
 	if err := tmpl.Execute(w, data); err != nil {
