@@ -139,9 +139,6 @@ header {
     border-radius: 50%;
 }
 
-.brand:hover img {
-    transform: rotate(-12deg);
-}
 
 .search {
     display: flex;
