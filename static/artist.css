@@ -142,27 +142,6 @@
     corner-shape: squircle;
 }
 
-.tags a {
-    display: block;
-    margin: -6px -14px;
-    padding: 6px 14px;
-    color: inherit;
-}
-
-.track-title a {
-    color: inherit;
-}
-
-.tags a,
-.track-title a {
-    transition: color .2s;
-}
-
-.tags a:hover,
-.track-title a:hover {
-    color: var(--accent);
-}
-
 .track-list {
     counter-reset: track;
 }

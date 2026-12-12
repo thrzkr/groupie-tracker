@@ -94,7 +94,7 @@
                         <span class="track-icon" aria-hidden="true">📍</span>
                         {{end}}
                         <div class="track-title">
-                            <h3><a href="/search?q={{formatLocation .Location}}" title="Find artists who played here">{{formatLocation .Location}}</a></h3>
+                            <h3>{{formatLocation .Location}}</h3>
                             <p>{{formatDate .Date}}</p>
                         </div>
                     </li>
@@ -109,7 +109,7 @@
                     <h2>Locations</h2>
                     <ul class="tags">
                         {{range .Locations}}
-                        <li><a href="/search?q={{formatLocation .}}" title="Find artists who played here">{{formatLocation .}}</a></li>
+                        <li>{{formatLocation .}}</li>
                         {{end}}
                     </ul>
                 </section>

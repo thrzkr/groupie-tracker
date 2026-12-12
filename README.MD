@@ -61,14 +61,14 @@ go test ./... -v
 - **Error page:** a large status code, the reason, and a button back to the artists.
 - **Responsive:** 4 columns on wide screens, 3 on tablets and 2 on phones; the header, banner and concert list shrink to fit small screens.
 - **Liquid glass header:** the logo and search bar are frosted glass, and the header stays pinned to the top while scrolling.
-- **Easy navigation:** `Alt+S` focuses the search bar, concert cities link to related artists, and the artist page remembers the search you came from (breadcrumb).
+- **Easy navigation:** `Alt+S` focuses the search bar, and the artist page remembers the search you came from (breadcrumb).
 
 ## Shneiderman's 8 Golden Rules
 
 | Rule | How Groupie Tracker follows it |
 |---|---|
 | **Strive for consistency** | Every page (home, search, artist, error) shares the same header, search bar, footer, colours, fonts and button styles from `static/styles.css`. |
-| **Enable frequent users to use shortcuts** | `Alt+S` jumps to the search bar (`accesskey`). Concert cities are links that search for related artists in one click. |
+| **Enable frequent users to use shortcuts** | `Alt+S` jumps to the search bar (`accesskey`). |
 | **Offer informative feedback** | Hover, focus and pressed states on every card, link and button; the search bar border turns green while typing; result counts (“2 artists”, “19 concerts”). |
 | **Design dialogue to yield closure** | A search ends on a page titled with the query and the number of results; an artist page shows a breadcrumb (Artists › Results for “query” › Artist) so the user always knows where they are. |
 | **Offer simple error handling** | The search box can't be submitted empty; a search with no matches explains what to try and offers “Show all artists”; invalid pages show a clear error page with a way back. Searches ignore case, extra spaces and commas, so “Lyon, France” works. |
